@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'mealprep:' + self.registration.scope + ':';
-const CACHE = CACHE_PREFIX + '3';
+const CACHE = CACHE_PREFIX + '4';
 const ASSETS = ['./', './index.html', './meal-planner.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

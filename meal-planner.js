@@ -49,7 +49,7 @@ function hasMacroTargets(target) {
 function mealChoices() {
   const choices = S.mealChoices?.[day]?.[meal];
   return Array.isArray(choices) ? [...new Set(choices.filter(id =>
-    typeof id === 'string' && Object.hasOwn(S.foods, id)
+    typeof id === 'string' && Object.hasOwn(S.foods, id) && !legacyVegetable(id)
   ))] : [];
 }
 
@@ -63,7 +63,7 @@ function setMealChoices(choices) {
 
 function addMealChoice() {
   const id = $('meal-choice').value;
-  if (Object.hasOwn(S.foods, id)) setMealChoices([...mealChoices(), id]);
+  if (Object.hasOwn(S.foods, id) && !legacyVegetable(id)) setMealChoices([...mealChoices(), id]);
 }
 
 function removeMealChoice(index) {
@@ -185,11 +185,8 @@ function updateMealSuggestion() {
   $('meal-targets').innerHTML = `<p class="muted">按每日目标的 ${mealShares()[meal]}% 分配给${meals[meal]}。</p>` +
     mealNutritionTable(targets) + setup;
 
-  const available = Object.entries(S.foods).filter(([id, food]) =>
-    !ids.includes(id) && food.slice(2).some(value => value > 0)
-  );
   $('meal-choice').innerHTML = '<option value="">选择食材</option>' +
-    available.map(([id, food]) => `<option value="${esc(id)}">${esc(food[0])}</option>`).join('');
+    options(null, (food, id) => !ids.includes(id) && food.slice(2).some(value => value > 0));
   $('add-meal-choice').disabled = true;
   $('meal-picked').innerHTML = ids.map((id, i) =>
     `<button type="button" class="alt" aria-label="移除${esc(S.foods[id][0])}" onclick="removeMealChoice(${i})">${esc(S.foods[id][0])} ×</button>`
