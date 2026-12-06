@@ -49,7 +49,7 @@ function hasMacroTargets(target) {
 function mealChoices() {
   const choices = S.mealChoices?.[day]?.[meal];
   return Array.isArray(choices) ? [...new Set(choices.filter(id =>
-    typeof id === 'string' && Object.hasOwn(S.foods, id) && !legacyVegetable(id)
+    typeof id === 'string' && hasOwn(S.foods, id) && !legacyVegetable(id)
   ))] : [];
 }
 
@@ -63,7 +63,7 @@ function setMealChoices(choices) {
 
 function addMealChoice() {
   const id = $('meal-choice').value;
-  if (Object.hasOwn(S.foods, id) && !legacyVegetable(id)) setMealChoices([...mealChoices(), id]);
+  if (hasOwn(S.foods, id) && !legacyVegetable(id)) setMealChoices([...mealChoices(), id]);
 }
 
 function removeMealChoice(index) {
